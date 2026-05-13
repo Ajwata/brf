@@ -1,9 +1,9 @@
 ﻿<!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Бриф для создания сайта</title>
+    <title>Бриф для створення сайту</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f0f2f5; min-height: 100vh; color: #1a1a2e; }
@@ -37,6 +37,7 @@
         .choice-item label:hover { border-color: #4d9fff; background: #f5f9ff; }
         .divider { height: 1px; background: #f0f2f5; margin: 16px 0; }
         .other-field { margin-top: 10px; }
+        .budget-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .submit-wrap { padding: 0 0 10px; }
         .submit-btn { width: 100%; padding: 17px; background: linear-gradient(135deg, #4d9fff, #1a6fd8); color: white; font-size: 16px; font-weight: 700; border: none; border-radius: 14px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; letter-spacing: 0.3px; box-shadow: 0 4px 16px rgba(26,111,216,0.4); }
         .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,111,216,0.5); }
@@ -47,124 +48,193 @@
         .success-card h2 { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; }
         .success-card p { font-size: 15px; color: #8a94a6; line-height: 1.6; }
         .error-msg { display: none; background: #fff5f5; border: 1px solid #fed7d7; color: #c53030; padding: 14px 18px; border-radius: 10px; font-size: 14px; margin-top: 12px; }
-        @media (max-width: 500px) { .section-card { padding: 22px 18px; } .contacts-grid { grid-template-columns: 1fr; } .choice-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 500px) { .section-card { padding: 22px 18px; } .contacts-grid { grid-template-columns: 1fr; } .choice-grid { grid-template-columns: 1fr 1fr; } .budget-grid { grid-template-columns: 1fr 1fr; } }
     </style>
 </head>
 <body>
     <div class="hero">
-        <div class="hero-badge">Разработка сайтов</div>
-        <h1>Бриф для <span>создания сайта</span></h1>
-        <p>Заполните форму ниже — это поможет мне лучше понять ваш проект и подготовить точное предложение.</p>
+        <div class="hero-badge">Розробка сайтів</div>
+        <h1>Бриф для <span>створення сайту</span></h1>
+        <p>Заповніть форму нижче — це допоможе мені краще зрозуміти ваш проєкт і підготувати точну пропозицію.</p>
     </div>
     <div class="form-wrapper">
         <form id="briefForm">
+
+            <!-- Контакти клієнта -->
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-num">&#9733;</div>
                     <div>
-                        <div class="section-title">Ваши контакты</div>
-                        <div class="section-hint">Как к вам обращаться и как с вами связаться</div>
+                        <div class="section-title">Ваші контакти</div>
+                        <div class="section-hint">Як до вас звертатися і як з вами зв'язатися</div>
                     </div>
                 </div>
                 <div class="contacts-grid">
-                    <div class="contact-field"><label>Имя</label><input type="text" name="clientName" placeholder="Например: Алексей"></div>
+                    <div class="contact-field"><label>Ім'я</label><input type="text" name="clientName" placeholder="Наприклад: Олексій"></div>
                     <div class="contact-field"><label>Телефон</label><input type="tel" name="clientPhone" placeholder="+380..."></div>
                     <div class="contact-field"><label>Telegram</label><input type="text" name="clientTelegram" placeholder="@username"></div>
                     <div class="contact-field"><label>Instagram / Facebook</label><input type="text" name="clientSocial" placeholder="@username"></div>
                 </div>
             </div>
+
+            <!-- Про компанію -->
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-num">1</div>
                     <div>
-                        <div class="section-title">О компании</div>
-                        <div class="section-hint">Название, сфера деятельности, основные услуги</div>
+                        <div class="section-title">Про компанію</div>
+                        <div class="section-hint">Назва, сфера діяльності, основні послуги</div>
                     </div>
                 </div>
-                <label class="field-label">Название компании / бренда</label>
-                <input type="text" name="companyName" placeholder="Например: Build House, Coffee Time, Auto Group">
-                <label class="field-label">Чем занимается компания и какие услуги / товары предлагает</label>
-                <textarea name="companyActivity" placeholder="Например: строительство домов под ключ, ремонт квартир, продажа мебели..."></textarea>
-                <label class="field-label">Город / страна работы</label>
-                <input type="text" name="location" placeholder="Например: Киев и область, по всей Украине, Европа">
+                <label class="field-label">Назва компанії / бренду</label>
+                <input type="text" name="companyName" placeholder="Наприклад: Build House, Coffee Time, Auto Group">
+                <label class="field-label">Чим займається компанія і які послуги / товари пропонує</label>
+                <textarea name="companyActivity" placeholder="Наприклад: будівництво будинків під ключ, ремонт квартир, продаж меблів..."></textarea>
+                <label class="field-label">Місто / країна роботи</label>
+                <input type="text" name="location" placeholder="Наприклад: Київ і область, по всій Україні, Європа">
             </div>
+
+            <!-- Переваги -->
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-num">2</div>
                     <div>
-                        <div class="section-title">Почему клиенты выбирают вас</div>
-                        <div class="section-hint">Ваши преимущества, опыт, отличия от конкурентов</div>
+                        <div class="section-title">Чому клієнти обирають вас</div>
+                        <div class="section-hint">Ваші переваги, досвід, відмінності від конкурентів</div>
                     </div>
                 </div>
-                <textarea name="advantages" placeholder="Например: 10 лет опыта, гарантия качества, доступные цены, быстрые сроки, индивидуальный подход..."></textarea>
+                <textarea name="advantages" placeholder="Наприклад: 10 років досвіду, гарантія якості, доступні ціни, швидкі терміни, індивідуальний підхід..."></textarea>
             </div>
+
+            <!-- Є сайт -->
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-num">3</div>
                     <div>
-                        <div class="section-title">Основная цель сайта</div>
-                        <div class="section-hint">Что должен делать сайт для вашего бизнеса</div>
+                        <div class="section-title">Чи є вже сайт?</div>
+                        <div class="section-hint">Новий сайт або редизайн існуючого</div>
                     </div>
                 </div>
-                <div class="choice-grid">
-                    <div class="choice-item"><input type="radio" id="leads" name="goal" value="Получать заявки от клиентов"><label for="leads">Получать заявки</label></div>
-                    <div class="choice-item"><input type="radio" id="sell" name="goal" value="Продавать товары / услуги онлайн"><label for="sell">Продавать онлайн</label></div>
-                    <div class="choice-item"><input type="radio" id="ads" name="goal" value="Привлекать клиентов с рекламы"><label for="ads">Трафик с рекламы</label></div>
-                    <div class="choice-item"><input type="radio" id="portfolio" name="goal" value="Показать работы / портфолио"><label for="portfolio">Портфолио</label></div>
-                    <div class="choice-item"><input type="radio" id="trust" name="goal" value="Повысить доверие к компании"><label for="trust">Доверие клиентов</label></div>
-                    <div class="choice-item"><input type="radio" id="image" name="goal" value="Имидж и репутация компании"><label for="image">Имидж компании</label></div>
+                <div class="choice-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="choice-item"><input type="radio" id="site-new" name="existingSite" value="Нового сайту немає — розробка з нуля"><label for="site-new">Сайту немає</label></div>
+                    <div class="choice-item"><input type="radio" id="site-has" name="existingSite" value="Є сайт — потрібен редизайн"><label for="site-has">Є сайт — редизайн</label></div>
                 </div>
-                <div class="other-field"><input type="text" name="otherGoal" placeholder="Другое — напишите свой вариант"></div>
+                <div class="other-field"><input type="text" name="existingSiteUrl" placeholder="Посилання на існуючий сайт (якщо є)"></div>
             </div>
+
+            <!-- Ціль -->
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-num">4</div>
                     <div>
-                        <div class="section-title">Разделы сайта</div>
-                        <div class="section-hint">Отметьте всё, что нужно разместить</div>
+                        <div class="section-title">Основна мета сайту</div>
+                        <div class="section-hint">Що повинен робити сайт для вашого бізнесу</div>
                     </div>
                 </div>
                 <div class="choice-grid">
-                    <div class="choice-item"><input type="checkbox" id="sec-main" name="sections" value="Главная страница"><label for="sec-main">Главная</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-about" name="sections" value="О компании"><label for="sec-about">О компании</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-services" name="sections" value="Услуги / товары"><label for="sec-services">Услуги / товары</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-gallery" name="sections" value="Галерея / портфолио"><label for="sec-gallery">Галерея</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-prices" name="sections" value="Цены / прайс"><label for="sec-prices">Цены</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-reviews" name="sections" value="Отзывы клиентов"><label for="sec-reviews">Отзывы</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-faq" name="sections" value="FAQ / вопросы-ответы"><label for="sec-faq">FAQ</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-form" name="sections" value="Форма заявки / обратной связи"><label for="sec-form">Форма заявки</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-blog" name="sections" value="Блог / статьи"><label for="sec-blog">Блог</label></div>
-                    <div class="choice-item"><input type="checkbox" id="sec-contacts" name="sections" value="Контакты / карта"><label for="sec-contacts">Контакты</label></div>
+                    <div class="choice-item"><input type="radio" id="leads" name="goal" value="Отримувати заявки від клієнтів"><label for="leads">Отримувати заявки</label></div>
+                    <div class="choice-item"><input type="radio" id="sell" name="goal" value="Продавати товари / послуги онлайн"><label for="sell">Продавати онлайн</label></div>
+                    <div class="choice-item"><input type="radio" id="ads" name="goal" value="Залучати клієнтів з реклами"><label for="ads">Трафік з реклами</label></div>
+                    <div class="choice-item"><input type="radio" id="portfolio" name="goal" value="Показати роботи / портфоліо"><label for="portfolio">Портфоліо</label></div>
+                    <div class="choice-item"><input type="radio" id="trust" name="goal" value="Підвищити довіру до компанії"><label for="trust">Довіра клієнтів</label></div>
+                    <div class="choice-item"><input type="radio" id="image" name="goal" value="Імідж і репутація компанії"><label for="image">Імідж компанії</label></div>
                 </div>
-                <div class="other-field"><input type="text" name="otherSections" placeholder="Другое — например: онлайн-запись, калькулятор..."></div>
+                <div class="other-field"><input type="text" name="otherGoal" placeholder="Інше — напишіть свій варіант"></div>
             </div>
+
+            <!-- Цільова аудиторія -->
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-num">5</div>
                     <div>
-                        <div class="section-title">Стиль и визуал</div>
-                        <div class="section-hint">Каким должен выглядеть сайт</div>
+                        <div class="section-title">Цільова аудиторія</div>
+                        <div class="section-hint">Хто ваш клієнт — хто приймає рішення про покупку</div>
                     </div>
                 </div>
-                <div class="choice-grid">
-                    <div class="choice-item"><input type="radio" id="style-modern" name="style" value="Современный"><label for="style-modern">Современный</label></div>
-                    <div class="choice-item"><input type="radio" id="style-minimal" name="style" value="Минимализм"><label for="style-minimal">Минимализм</label></div>
-                    <div class="choice-item"><input type="radio" id="style-premium" name="style" value="Премиальный / дорогой"><label for="style-premium">Премиальный</label></div>
-                    <div class="choice-item"><input type="radio" id="style-strict" name="style" value="Строгий / деловой"><label for="style-strict">Строгий / деловой</label></div>
-                    <div class="choice-item"><input type="radio" id="style-bright" name="style" value="Яркий / энергичный"><label for="style-bright">Яркий</label></div>
-                    <div class="choice-item"><input type="radio" id="style-simple" name="style" value="Простой и понятный"><label for="style-simple">Простой</label></div>
-                </div>
-                <div class="other-field"><input type="text" name="otherStyle" placeholder="Другое — опишите своими словами"></div>
-                <div class="divider"></div>
-                <label class="field-label">Примеры сайтов, которые нравятся</label>
-                <textarea name="likedSites" placeholder="Вставьте ссылки или напишите названия: apple.com, nike.com..." style="min-height:70px;"></textarea>
+                <textarea name="targetAudience" placeholder="Наприклад: чоловіки 30–50 років, власники бізнесу, Київ. Або: молоді мами 20–35, по всій Україні..." style="min-height:70px;"></textarea>
             </div>
+
+            <!-- Розділи -->
             <div class="section-card">
                 <div class="section-header">
                     <div class="section-num">6</div>
                     <div>
-                        <div class="section-title">Контакты для размещения на сайте</div>
-                        <div class="section-hint">Что клиенты увидят на сайте</div>
+                        <div class="section-title">Розділи сайту</div>
+                        <div class="section-hint">Відмітьте все, що потрібно розмістити</div>
+                    </div>
+                </div>
+                <div class="choice-grid">
+                    <div class="choice-item"><input type="checkbox" id="sec-main" name="sections" value="Головна сторінка"><label for="sec-main">Головна</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-about" name="sections" value="Про компанію"><label for="sec-about">Про компанію</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-services" name="sections" value="Послуги / товари"><label for="sec-services">Послуги / товари</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-gallery" name="sections" value="Галерея / портфоліо"><label for="sec-gallery">Галерея</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-prices" name="sections" value="Ціни / прайс"><label for="sec-prices">Ціни</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-reviews" name="sections" value="Відгуки клієнтів"><label for="sec-reviews">Відгуки</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-faq" name="sections" value="FAQ / питання-відповіді"><label for="sec-faq">FAQ</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-form" name="sections" value="Форма заявки / зворотного зв'язку"><label for="sec-form">Форма заявки</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-blog" name="sections" value="Блог / статті"><label for="sec-blog">Блог</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-contacts" name="sections" value="Контакти / карта"><label for="sec-contacts">Контакти</label></div>
+                </div>
+                <div class="other-field"><input type="text" name="otherSections" placeholder="Інше — наприклад: онлайн-запис, калькулятор..."></div>
+            </div>
+
+            <!-- Стиль -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">7</div>
+                    <div>
+                        <div class="section-title">Стиль і візуал</div>
+                        <div class="section-hint">Яким повинен виглядати сайт</div>
+                    </div>
+                </div>
+                <div class="choice-grid">
+                    <div class="choice-item"><input type="radio" id="style-modern" name="style" value="Сучасний"><label for="style-modern">Сучасний</label></div>
+                    <div class="choice-item"><input type="radio" id="style-minimal" name="style" value="Мінімалізм"><label for="style-minimal">Мінімалізм</label></div>
+                    <div class="choice-item"><input type="radio" id="style-premium" name="style" value="Преміальний / дорогий"><label for="style-premium">Преміальний</label></div>
+                    <div class="choice-item"><input type="radio" id="style-strict" name="style" value="Строгий / діловий"><label for="style-strict">Строгий / діловий</label></div>
+                    <div class="choice-item"><input type="radio" id="style-bright" name="style" value="Яскравий / енергійний"><label for="style-bright">Яскравий</label></div>
+                    <div class="choice-item"><input type="radio" id="style-simple" name="style" value="Простий і зрозумілий"><label for="style-simple">Простий</label></div>
+                </div>
+                <div class="other-field"><input type="text" name="otherStyle" placeholder="Інше — опишіть своїми словами"></div>
+                <div class="divider"></div>
+                <label class="field-label">Приклади сайтів, які подобаються</label>
+                <textarea name="likedSites" placeholder="Вставте посилання або напишіть назви: apple.com, nike.com..." style="min-height:70px;"></textarea>
+                <label class="field-label">Сайти конкурентів</label>
+                <textarea name="competitorSites" placeholder="Посилання на сайти ваших конкурентів у ніші..." style="min-height:70px;"></textarea>
+            </div>
+
+            <!-- Бюджет і терміни -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">8</div>
+                    <div>
+                        <div class="section-title">Бюджет і терміни</div>
+                        <div class="section-hint">Допомагає підібрати оптимальне рішення</div>
+                    </div>
+                </div>
+                <label class="field-label">Орієнтовний бюджет</label>
+                <div class="budget-grid">
+                    <div class="choice-item"><input type="radio" id="bud-1" name="budget" value="до $200"><label for="bud-1">до $200</label></div>
+                    <div class="choice-item"><input type="radio" id="bud-2" name="budget" value="$200 – $500"><label for="bud-2">$200 – $500</label></div>
+                    <div class="choice-item"><input type="radio" id="bud-3" name="budget" value="$500 – $1000"><label for="bud-3">$500 – $1000</label></div>
+                    <div class="choice-item"><input type="radio" id="bud-4" name="budget" value="від $1000"><label for="bud-4">від $1000</label></div>
+                </div>
+                <label class="field-label" style="margin-top:16px;">Коли потрібен сайт</label>
+                <div class="choice-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="choice-item"><input type="radio" id="dead-1" name="deadline" value="Терміново (до 2 тижнів)"><label for="dead-1">Терміново (до 2 тижнів)</label></div>
+                    <div class="choice-item"><input type="radio" id="dead-2" name="deadline" value="До місяця"><label for="dead-2">До місяця</label></div>
+                    <div class="choice-item"><input type="radio" id="dead-3" name="deadline" value="1–2 місяці"><label for="dead-3">1–2 місяці</label></div>
+                    <div class="choice-item"><input type="radio" id="dead-4" name="deadline" value="Не терміново"><label for="dead-4">Не терміново</label></div>
+                </div>
+            </div>
+
+            <!-- Контакти для сайту -->
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">9</div>
+                    <div>
+                        <div class="section-title">Контакти для розміщення на сайті</div>
+                        <div class="section-hint">Що клієнти побачать на сайті</div>
                     </div>
                 </div>
                 <div class="contacts-grid">
@@ -173,102 +243,129 @@
                     <div class="contact-field"><label>Viber / WhatsApp</label><input type="tel" name="siteViber" placeholder="+380..."></div>
                     <div class="contact-field"><label>Instagram / Facebook</label><input type="text" name="siteSocial" placeholder="@username"></div>
                     <div class="contact-field"><label>Email</label><input type="email" name="siteEmail" placeholder="example@mail.com"></div>
-                    <div class="contact-field"><label>Адрес офиса / магазина</label><input type="text" name="siteAddress" placeholder="Если нужен на сайте"></div>
+                    <div class="contact-field"><label>Адреса офісу / магазину</label><input type="text" name="siteAddress" placeholder="Якщо потрібна на сайті"></div>
                 </div>
             </div>
+
+            <!-- Матеріали -->
             <div class="section-card">
                 <div class="section-header">
-                    <div class="section-num">7</div>
+                    <div class="section-num">10</div>
                     <div>
-                        <div class="section-title">Материалы</div>
-                        <div class="section-hint">Фото, видео, логотип, тексты — что есть в наличии</div>
+                        <div class="section-title">Матеріали</div>
+                        <div class="section-hint">Фото, відео, логотип, тексти — що є в наявності</div>
                     </div>
                 </div>
-                <textarea name="materials" placeholder="Например: есть фото работ, логотип, прайс в PDF. Видео нет." style="min-height:70px;"></textarea>
-                <label class="field-label">Ссылка на материалы (Google Drive, Telegram, Dropbox)</label>
+                <textarea name="materials" placeholder="Наприклад: є фото робіт, логотип, прайс у PDF. Відео немає." style="min-height:70px;"></textarea>
+                <label class="field-label">Посилання на матеріали (Google Drive, Telegram, Dropbox)</label>
                 <input type="text" name="materialsLink" placeholder="https://...">
             </div>
+
+            <!-- Додатково -->
             <div class="section-card">
                 <div class="section-header">
-                    <div class="section-num">8</div>
+                    <div class="section-num">11</div>
                     <div>
-                        <div class="section-title">Дополнительно</div>
-                        <div class="section-hint">Любые пожелания, требования или важные детали</div>
+                        <div class="section-title">Додатково</div>
+                        <div class="section-hint">Будь-які побажання, вимоги або важливі деталі</div>
                     </div>
                 </div>
-                <textarea name="additionalInfo" placeholder="Например: нужен двуязычный сайт, онлайн-оплата, срочно нужен к определённой дате..."></textarea>
+                <textarea name="additionalInfo" placeholder="Наприклад: потрібен двомовний сайт, онлайн-оплата, є домен і хостинг..."></textarea>
             </div>
+
             <div class="submit-wrap">
-                <button type="submit" class="submit-btn" id="submitBtn">Отправить бриф</button>
+                <button type="submit" class="submit-btn" id="submitBtn">Надіслати бриф</button>
                 <div class="error-msg" id="errorMsg"></div>
             </div>
         </form>
+
         <div class="success-card" id="successCard">
             <div class="success-icon">&#10003;</div>
-            <h2>Бриф отправлен!</h2>
-            <p>Спасибо! Я получил вашу информацию и свяжусь с вами в ближайшее время.</p>
+            <h2>Бриф надіслано!</h2>
+            <p>Дякую! Я отримав вашу інформацію і зв'яжусь з вами найближчим часом.</p>
         </div>
     </div>
+
     <script>
         document.getElementById('briefForm').addEventListener('submit', function(e) {
             e.preventDefault();
             var btn = document.getElementById('submitBtn');
             var errorMsg = document.getElementById('errorMsg');
             btn.disabled = true;
-            btn.textContent = 'Отправка...';
+            btn.textContent = 'Надсилання...';
             errorMsg.style.display = 'none';
+
             var fd = new FormData(e.target);
             var sections = Array.from(fd.getAll('sections'));
             if (fd.get('otherSections')) sections.push(fd.get('otherSections'));
             var goal = [fd.get('goal'), fd.get('otherGoal')].filter(Boolean).join(', ');
             var style = [fd.get('style'), fd.get('otherStyle')].filter(Boolean).join(', ');
+
             var lines = [
-                'Новый бриф на разработку сайта',
+                'Новий бриф на розробку сайту',
                 '',
-                'КЛИЕНТ',
-                'Имя: ' + (fd.get('clientName') || '-'),
+                'КЛІЄНТ',
+                "Ім'я: " + (fd.get('clientName') || '-'),
                 'Телефон: ' + (fd.get('clientPhone') || '-'),
                 'Telegram: ' + (fd.get('clientTelegram') || '-'),
-                'Соц. сети: ' + (fd.get('clientSocial') || '-'),
+                'Соц. мережі: ' + (fd.get('clientSocial') || '-'),
                 '',
-                'О КОМПАНИИ',
-                'Название: ' + (fd.get('companyName') || '-'),
-                'Деятельность / услуги: ' + (fd.get('companyActivity') || '-'),
-                'Город / страна: ' + (fd.get('location') || '-'),
+                'ПРО КОМПАНІЮ',
+                'Назва: ' + (fd.get('companyName') || '-'),
+                'Діяльність / послуги: ' + (fd.get('companyActivity') || '-'),
+                'Місто / країна: ' + (fd.get('location') || '-'),
                 '',
-                'ПРЕИМУЩЕСТВА',
+                'ПЕРЕВАГИ',
                 (fd.get('advantages') || '-'),
                 '',
-                'ЦЕЛЬ САЙТА',
+                'ІСНУЮЧИЙ САЙТ',
+                (fd.get('existingSite') || '-'),
+                'Посилання: ' + (fd.get('existingSiteUrl') || '-'),
+                '',
+                'МЕТА САЙТУ',
                 (goal || '-'),
                 '',
-                'РАЗДЕЛЫ САЙТА',
+                'ЦІЛЬОВА АУДИТОРІЯ',
+                (fd.get('targetAudience') || '-'),
+                '',
+                'РОЗДІЛИ САЙТУ',
                 (sections.length ? sections.join(', ') : '-'),
                 '',
                 'СТИЛЬ',
                 (style || '-'),
                 '',
-                'ПРИМЕРЫ САЙТОВ',
+                'ПРИКЛАДИ САЙТІВ',
                 (fd.get('likedSites') || '-'),
                 '',
-                'КОНТАКТЫ ДЛЯ САЙТА',
+                'КОНКУРЕНТИ',
+                (fd.get('competitorSites') || '-'),
+                '',
+                'БЮДЖЕТ',
+                (fd.get('budget') || '-'),
+                '',
+                'ТЕРМІНИ',
+                (fd.get('deadline') || '-'),
+                '',
+                'КОНТАКТИ ДЛЯ САЙТУ',
                 'Телефон: ' + (fd.get('sitePhone') || '-'),
                 'Telegram: ' + (fd.get('siteTelegram') || '-'),
                 'Viber/WA: ' + (fd.get('siteViber') || '-'),
                 'Instagram/FB: ' + (fd.get('siteSocial') || '-'),
                 'Email: ' + (fd.get('siteEmail') || '-'),
-                'Адрес: ' + (fd.get('siteAddress') || '-'),
+                'Адреса: ' + (fd.get('siteAddress') || '-'),
                 '',
-                'МАТЕРИАЛЫ',
+                'МАТЕРІАЛИ',
                 (fd.get('materials') || '-'),
-                'Ссылка: ' + (fd.get('materialsLink') || '-'),
+                'Посилання: ' + (fd.get('materialsLink') || '-'),
                 '',
-                'ДОПОЛНИТЕЛЬНО',
+                'ДОДАТКОВО',
                 (fd.get('additionalInfo') || '-')
             ];
+
             var text = lines.join('\n');
             var token = '8845350280:AAFsSg9PDwnIWtvL-DzCG-leXLRJVAbZ6pw';
             var chatId = '-1003952450329';
+
             fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -284,10 +381,10 @@
                 }
             })
             .catch(function(err) {
-                errorMsg.textContent = 'Не удалось отправить бриф. Попробуйте ещё раз или напишите мне напрямую.';
+                errorMsg.textContent = 'Не вдалося надіслати бриф. Спробуйте ще раз або напишіть мені напряму.';
                 errorMsg.style.display = 'block';
                 btn.disabled = false;
-                btn.textContent = 'Отправить бриф';
+                btn.textContent = 'Надіслати бриф';
             });
         });
     </script>
