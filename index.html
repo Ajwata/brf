@@ -1,0 +1,295 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бриф для создания сайта</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f0f2f5; min-height: 100vh; color: #1a1a2e; }
+        .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); padding: 50px 20px 60px; text-align: center; color: white; }
+        .hero-badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); color: #a8c8ff; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+        .hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+        .hero h1 span { color: #4d9fff; }
+        .hero p { font-size: 15px; color: rgba(255,255,255,0.7); max-width: 480px; margin: 0 auto; line-height: 1.6; }
+        .form-wrapper { max-width: 700px; margin: -30px auto 50px; padding: 0 16px; }
+        .section-card { background: white; border-radius: 16px; padding: 28px 30px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.07); border: 1px solid #eef0f4; position: relative; }
+        .section-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+        .section-num { min-width: 34px; height: 34px; background: linear-gradient(135deg, #4d9fff, #1a6fd8); color: white; font-size: 14px; font-weight: 700; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+        .section-title { font-size: 17px; font-weight: 700; color: #1a1a2e; line-height: 1.3; }
+        .section-hint { font-size: 13px; color: #8a94a6; margin-top: 3px; font-weight: 400; }
+        .field-label { display: block; font-size: 13px; font-weight: 600; color: #4a5568; margin-bottom: 6px; margin-top: 14px; }
+        .field-label:first-of-type { margin-top: 0; }
+        input[type="text"], input[type="email"], input[type="tel"], textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 14px; color: #1a1a2e; background: #fafbfc; transition: border-color 0.2s, box-shadow 0.2s; font-family: inherit; outline: none; }
+        input[type="text"]:focus, input[type="email"]:focus, input[type="tel"]:focus, textarea:focus { border-color: #4d9fff; box-shadow: 0 0 0 3px rgba(77,159,255,0.12); background: white; }
+        textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+        .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .contact-field { display: flex; flex-direction: column; gap: 5px; }
+        .contact-field label { font-size: 12px; font-weight: 600; color: #8a94a6; text-transform: uppercase; letter-spacing: 0.5px; }
+        .choice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+        .choice-item { position: relative; }
+        .choice-item input[type="checkbox"], .choice-item input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+        .choice-item label { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border: 1.5px solid #e2e8f0; border-radius: 10px; font-size: 14px; font-weight: 500; color: #4a5568; cursor: pointer; transition: all 0.2s; background: #fafbfc; user-select: none; }
+        .choice-item label::before { content: ""; min-width: 16px; height: 16px; border: 1.5px solid #cbd5e0; border-radius: 4px; background: white; transition: all 0.2s; }
+        .choice-item input[type="radio"] + label::before { border-radius: 50%; }
+        .choice-item input:checked + label { border-color: #4d9fff; background: #eef6ff; color: #1a6fd8; }
+        .choice-item input:checked + label::before { background: #4d9fff; border-color: #4d9fff; box-shadow: inset 0 0 0 2px white; }
+        .choice-item label:hover { border-color: #4d9fff; background: #f5f9ff; }
+        .divider { height: 1px; background: #f0f2f5; margin: 16px 0; }
+        .other-field { margin-top: 10px; }
+        .submit-wrap { padding: 0 0 10px; }
+        .submit-btn { width: 100%; padding: 17px; background: linear-gradient(135deg, #4d9fff, #1a6fd8); color: white; font-size: 16px; font-weight: 700; border: none; border-radius: 14px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; letter-spacing: 0.3px; box-shadow: 0 4px 16px rgba(26,111,216,0.4); }
+        .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26,111,216,0.5); }
+        .submit-btn:active { transform: translateY(0); }
+        .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .success-card { display: none; background: white; border-radius: 16px; padding: 50px 30px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.07); border: 1px solid #eef0f4; margin-bottom: 16px; }
+        .success-icon { width: 72px; height: 72px; background: linear-gradient(135deg, #4ade80, #22c55e); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 32px; }
+        .success-card h2 { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 10px; }
+        .success-card p { font-size: 15px; color: #8a94a6; line-height: 1.6; }
+        .error-msg { display: none; background: #fff5f5; border: 1px solid #fed7d7; color: #c53030; padding: 14px 18px; border-radius: 10px; font-size: 14px; margin-top: 12px; }
+        @media (max-width: 500px) { .section-card { padding: 22px 18px; } .contacts-grid { grid-template-columns: 1fr; } .choice-grid { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-badge">Разработка сайтов</div>
+        <h1>Бриф для <span>создания сайта</span></h1>
+        <p>Заполните форму ниже — это поможет мне лучше понять ваш проект и подготовить точное предложение.</p>
+    </div>
+    <div class="form-wrapper">
+        <form id="briefForm">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">&#9733;</div>
+                    <div>
+                        <div class="section-title">Ваши контакты</div>
+                        <div class="section-hint">Как к вам обращаться и как с вами связаться</div>
+                    </div>
+                </div>
+                <div class="contacts-grid">
+                    <div class="contact-field"><label>Имя</label><input type="text" name="clientName" placeholder="Например: Алексей"></div>
+                    <div class="contact-field"><label>Телефон</label><input type="tel" name="clientPhone" placeholder="+380..."></div>
+                    <div class="contact-field"><label>Telegram</label><input type="text" name="clientTelegram" placeholder="@username"></div>
+                    <div class="contact-field"><label>Instagram / Facebook</label><input type="text" name="clientSocial" placeholder="@username"></div>
+                </div>
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">1</div>
+                    <div>
+                        <div class="section-title">О компании</div>
+                        <div class="section-hint">Название, сфера деятельности, основные услуги</div>
+                    </div>
+                </div>
+                <label class="field-label">Название компании / бренда</label>
+                <input type="text" name="companyName" placeholder="Например: Build House, Coffee Time, Auto Group">
+                <label class="field-label">Чем занимается компания и какие услуги / товары предлагает</label>
+                <textarea name="companyActivity" placeholder="Например: строительство домов под ключ, ремонт квартир, продажа мебели..."></textarea>
+                <label class="field-label">Город / страна работы</label>
+                <input type="text" name="location" placeholder="Например: Киев и область, по всей Украине, Европа">
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">2</div>
+                    <div>
+                        <div class="section-title">Почему клиенты выбирают вас</div>
+                        <div class="section-hint">Ваши преимущества, опыт, отличия от конкурентов</div>
+                    </div>
+                </div>
+                <textarea name="advantages" placeholder="Например: 10 лет опыта, гарантия качества, доступные цены, быстрые сроки, индивидуальный подход..."></textarea>
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">3</div>
+                    <div>
+                        <div class="section-title">Основная цель сайта</div>
+                        <div class="section-hint">Что должен делать сайт для вашего бизнеса</div>
+                    </div>
+                </div>
+                <div class="choice-grid">
+                    <div class="choice-item"><input type="radio" id="leads" name="goal" value="Получать заявки от клиентов"><label for="leads">Получать заявки</label></div>
+                    <div class="choice-item"><input type="radio" id="sell" name="goal" value="Продавать товары / услуги онлайн"><label for="sell">Продавать онлайн</label></div>
+                    <div class="choice-item"><input type="radio" id="ads" name="goal" value="Привлекать клиентов с рекламы"><label for="ads">Трафик с рекламы</label></div>
+                    <div class="choice-item"><input type="radio" id="portfolio" name="goal" value="Показать работы / портфолио"><label for="portfolio">Портфолио</label></div>
+                    <div class="choice-item"><input type="radio" id="trust" name="goal" value="Повысить доверие к компании"><label for="trust">Доверие клиентов</label></div>
+                    <div class="choice-item"><input type="radio" id="image" name="goal" value="Имидж и репутация компании"><label for="image">Имидж компании</label></div>
+                </div>
+                <div class="other-field"><input type="text" name="otherGoal" placeholder="Другое — напишите свой вариант"></div>
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">4</div>
+                    <div>
+                        <div class="section-title">Разделы сайта</div>
+                        <div class="section-hint">Отметьте всё, что нужно разместить</div>
+                    </div>
+                </div>
+                <div class="choice-grid">
+                    <div class="choice-item"><input type="checkbox" id="sec-main" name="sections" value="Главная страница"><label for="sec-main">Главная</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-about" name="sections" value="О компании"><label for="sec-about">О компании</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-services" name="sections" value="Услуги / товары"><label for="sec-services">Услуги / товары</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-gallery" name="sections" value="Галерея / портфолио"><label for="sec-gallery">Галерея</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-prices" name="sections" value="Цены / прайс"><label for="sec-prices">Цены</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-reviews" name="sections" value="Отзывы клиентов"><label for="sec-reviews">Отзывы</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-faq" name="sections" value="FAQ / вопросы-ответы"><label for="sec-faq">FAQ</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-form" name="sections" value="Форма заявки / обратной связи"><label for="sec-form">Форма заявки</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-blog" name="sections" value="Блог / статьи"><label for="sec-blog">Блог</label></div>
+                    <div class="choice-item"><input type="checkbox" id="sec-contacts" name="sections" value="Контакты / карта"><label for="sec-contacts">Контакты</label></div>
+                </div>
+                <div class="other-field"><input type="text" name="otherSections" placeholder="Другое — например: онлайн-запись, калькулятор..."></div>
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">5</div>
+                    <div>
+                        <div class="section-title">Стиль и визуал</div>
+                        <div class="section-hint">Каким должен выглядеть сайт</div>
+                    </div>
+                </div>
+                <div class="choice-grid">
+                    <div class="choice-item"><input type="radio" id="style-modern" name="style" value="Современный"><label for="style-modern">Современный</label></div>
+                    <div class="choice-item"><input type="radio" id="style-minimal" name="style" value="Минимализм"><label for="style-minimal">Минимализм</label></div>
+                    <div class="choice-item"><input type="radio" id="style-premium" name="style" value="Премиальный / дорогой"><label for="style-premium">Премиальный</label></div>
+                    <div class="choice-item"><input type="radio" id="style-strict" name="style" value="Строгий / деловой"><label for="style-strict">Строгий / деловой</label></div>
+                    <div class="choice-item"><input type="radio" id="style-bright" name="style" value="Яркий / энергичный"><label for="style-bright">Яркий</label></div>
+                    <div class="choice-item"><input type="radio" id="style-simple" name="style" value="Простой и понятный"><label for="style-simple">Простой</label></div>
+                </div>
+                <div class="other-field"><input type="text" name="otherStyle" placeholder="Другое — опишите своими словами"></div>
+                <div class="divider"></div>
+                <label class="field-label">Примеры сайтов, которые нравятся</label>
+                <textarea name="likedSites" placeholder="Вставьте ссылки или напишите названия: apple.com, nike.com..." style="min-height:70px;"></textarea>
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">6</div>
+                    <div>
+                        <div class="section-title">Контакты для размещения на сайте</div>
+                        <div class="section-hint">Что клиенты увидят на сайте</div>
+                    </div>
+                </div>
+                <div class="contacts-grid">
+                    <div class="contact-field"><label>Телефон</label><input type="tel" name="sitePhone" placeholder="+380..."></div>
+                    <div class="contact-field"><label>Telegram</label><input type="text" name="siteTelegram" placeholder="@username"></div>
+                    <div class="contact-field"><label>Viber / WhatsApp</label><input type="tel" name="siteViber" placeholder="+380..."></div>
+                    <div class="contact-field"><label>Instagram / Facebook</label><input type="text" name="siteSocial" placeholder="@username"></div>
+                    <div class="contact-field"><label>Email</label><input type="email" name="siteEmail" placeholder="example@mail.com"></div>
+                    <div class="contact-field"><label>Адрес офиса / магазина</label><input type="text" name="siteAddress" placeholder="Если нужен на сайте"></div>
+                </div>
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">7</div>
+                    <div>
+                        <div class="section-title">Материалы</div>
+                        <div class="section-hint">Фото, видео, логотип, тексты — что есть в наличии</div>
+                    </div>
+                </div>
+                <textarea name="materials" placeholder="Например: есть фото работ, логотип, прайс в PDF. Видео нет." style="min-height:70px;"></textarea>
+                <label class="field-label">Ссылка на материалы (Google Drive, Telegram, Dropbox)</label>
+                <input type="text" name="materialsLink" placeholder="https://...">
+            </div>
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-num">8</div>
+                    <div>
+                        <div class="section-title">Дополнительно</div>
+                        <div class="section-hint">Любые пожелания, требования или важные детали</div>
+                    </div>
+                </div>
+                <textarea name="additionalInfo" placeholder="Например: нужен двуязычный сайт, онлайн-оплата, срочно нужен к определённой дате..."></textarea>
+            </div>
+            <div class="submit-wrap">
+                <button type="submit" class="submit-btn" id="submitBtn">Отправить бриф</button>
+                <div class="error-msg" id="errorMsg"></div>
+            </div>
+        </form>
+        <div class="success-card" id="successCard">
+            <div class="success-icon">&#10003;</div>
+            <h2>Бриф отправлен!</h2>
+            <p>Спасибо! Я получил вашу информацию и свяжусь с вами в ближайшее время.</p>
+        </div>
+    </div>
+    <script>
+        document.getElementById('briefForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var btn = document.getElementById('submitBtn');
+            var errorMsg = document.getElementById('errorMsg');
+            btn.disabled = true;
+            btn.textContent = 'Отправка...';
+            errorMsg.style.display = 'none';
+            var fd = new FormData(e.target);
+            var sections = Array.from(fd.getAll('sections'));
+            if (fd.get('otherSections')) sections.push(fd.get('otherSections'));
+            var goal = [fd.get('goal'), fd.get('otherGoal')].filter(Boolean).join(', ');
+            var style = [fd.get('style'), fd.get('otherStyle')].filter(Boolean).join(', ');
+            var lines = [
+                'Новый бриф на разработку сайта',
+                '',
+                'КЛИЕНТ',
+                'Имя: ' + (fd.get('clientName') || '-'),
+                'Телефон: ' + (fd.get('clientPhone') || '-'),
+                'Telegram: ' + (fd.get('clientTelegram') || '-'),
+                'Соц. сети: ' + (fd.get('clientSocial') || '-'),
+                '',
+                'О КОМПАНИИ',
+                'Название: ' + (fd.get('companyName') || '-'),
+                'Деятельность / услуги: ' + (fd.get('companyActivity') || '-'),
+                'Город / страна: ' + (fd.get('location') || '-'),
+                '',
+                'ПРЕИМУЩЕСТВА',
+                (fd.get('advantages') || '-'),
+                '',
+                'ЦЕЛЬ САЙТА',
+                (goal || '-'),
+                '',
+                'РАЗДЕЛЫ САЙТА',
+                (sections.length ? sections.join(', ') : '-'),
+                '',
+                'СТИЛЬ',
+                (style || '-'),
+                '',
+                'ПРИМЕРЫ САЙТОВ',
+                (fd.get('likedSites') || '-'),
+                '',
+                'КОНТАКТЫ ДЛЯ САЙТА',
+                'Телефон: ' + (fd.get('sitePhone') || '-'),
+                'Telegram: ' + (fd.get('siteTelegram') || '-'),
+                'Viber/WA: ' + (fd.get('siteViber') || '-'),
+                'Instagram/FB: ' + (fd.get('siteSocial') || '-'),
+                'Email: ' + (fd.get('siteEmail') || '-'),
+                'Адрес: ' + (fd.get('siteAddress') || '-'),
+                '',
+                'МАТЕРИАЛЫ',
+                (fd.get('materials') || '-'),
+                'Ссылка: ' + (fd.get('materialsLink') || '-'),
+                '',
+                'ДОПОЛНИТЕЛЬНО',
+                (fd.get('additionalInfo') || '-')
+            ];
+            var text = lines.join('\n');
+            var token = '8845350280:AAFsSg9PDwnIWtvL-DzCG-leXLRJVAbZ6pw';
+            var chatId = '-1003952450329';
+            fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: chatId, text: text })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.ok) {
+                    document.getElementById('briefForm').style.display = 'none';
+                    document.getElementById('successCard').style.display = 'block';
+                } else {
+                    throw new Error(data.description || 'Telegram API error');
+                }
+            })
+            .catch(function(err) {
+                errorMsg.textContent = 'Не удалось отправить бриф. Попробуйте ещё раз или напишите мне напрямую.';
+                errorMsg.style.display = 'block';
+                btn.disabled = false;
+                btn.textContent = 'Отправить бриф';
+            });
+        });
+    </script>
+</body>
+</html>
